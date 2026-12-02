@@ -1,6 +1,6 @@
-// concepts: Printable (тип можно вывести через ostream) и Comparable (тип можно сравнить через ==)
-// Пример некомпилирующего Pair: Pair<std::vector<int>, int>
-// Частичная специализация Pair<T, T> с методом SwapParts(), меняющем местами first и second
+// concepts: Printable (С‚РёРї РјРѕР¶РЅРѕ РІС‹РІРµСЃС‚Рё С‡РµСЂРµР· ostream) Рё Comparable (С‚РёРї РјРѕР¶РЅРѕ СЃСЂР°РІРЅРёС‚СЊ С‡РµСЂРµР· ==)
+// РџСЂРёРјРµСЂ РЅРµРєРѕРјРїРёР»РёСЂСѓСЋС‰РµРіРѕ Pair: Pair<std::vector<int>, int>
+// Р§Р°СЃС‚РёС‡РЅР°СЏ СЃРїРµС†РёР°Р»РёР·Р°С†РёСЏ Pair<T, T> СЃ РјРµС‚РѕРґРѕРј SwapParts(), РјРµРЅСЏСЋС‰РµРј РјРµСЃС‚Р°РјРё first Рё second
 
 #include <concepts>
 #include <iostream>

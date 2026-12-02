@@ -1,5 +1,5 @@
-// Ресурс - lab-printer, моё расширение: метод Renew(), печатающий renewed <name>, если ресурс захвачен
-// При исключении RAII сработал, если в выоде released идёт до error, затем free по cnt==0.
+// Р РµСЃСѓСЂСЃ - lab-printer, РјРѕС‘ СЂР°СЃС€РёСЂРµРЅРёРµ: РјРµС‚РѕРґ Renew(), РїРµС‡Р°С‚Р°СЋС‰РёР№ renewed <name>, РµСЃР»Рё СЂРµСЃСѓСЂСЃ Р·Р°С…РІР°С‡РµРЅ
+// РџСЂРё РёСЃРєР»СЋС‡РµРЅРёРё RAII СЃСЂР°Р±РѕС‚Р°Р», РµСЃР»Рё РІ РІС‹РѕРґРµ released РёРґС‘С‚ РґРѕ error, Р·Р°С‚РµРј free РїРѕ cnt==0.
 
 #include <exception>
 #include <iostream>
@@ -44,7 +44,7 @@ class PrinterGuard {
 int PrinterGuard::cnt = 0;
 
 int main() {
-  // Сценарий 1
+  // РЎС†РµРЅР°СЂРёР№ 1
   {
     PrinterGuard guard("lab-printer");
     guard.Use();
@@ -55,7 +55,7 @@ int main() {
     std::cout << "busy\n";
   }
 
-  // Сценарий 2
+  // РЎС†РµРЅР°СЂРёР№ 2
   try {
     PrinterGuard guard("lab-printer");
     throw std::runtime_error("simulated failure");
