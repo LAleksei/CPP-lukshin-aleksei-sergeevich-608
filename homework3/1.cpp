@@ -42,11 +42,17 @@ struct Record {
 };
 
 int ToInt(const std::string& str) {
+  size_t pos = 0;
+  int val = 0;
   try {
-    return std::stoi(str);
+    val = std::stoi(str, &pos);
   } catch (...) {
     throw ParseError("not a number");
   }
+  if (pos != str.size()) {
+    throw ParseError("not a number");
+  }
+  return val;
 }
 
 void Add(std::vector<Record>& journal, int id, int score) {
