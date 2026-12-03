@@ -31,11 +31,6 @@ class StateError : public LabError {
   explicit StateError(const std::string& msg) : LabError(msg) {}
 };
 
-class IdError : public LabError {
- public:
-  explicit IdError(const std::string& msg) : LabError(msg) {}
-};
-
 struct Record {
   int id;
   int score;
@@ -59,11 +54,7 @@ void Add(std::vector<Record>& journal, int id, int score) {
   if (score < 0 || score > 10) {
     throw RangeError("score out of range");
   }
-  for (int i = 0; i < static_cast<int>(journal.size()); i++) {
-    if (journal[i].id == id) {
-      throw IdError("duplicate id");
-    }
-  }
+
   Record rec;
   rec.id = id;
   rec.score = score;
